@@ -1,6 +1,6 @@
 # Online Shopping Management System (DBMS Mini Project)
 
-Full-stack implementation of the **Online Shopping Management System** built with the classic **PHP 8 + Oracle 11g XE / MySQL (InnoDB)** stack — **no Node.js, no Python, and no XAMPP required**.
+Full-stack implementation of the **Online Shopping Management System** (DBMS Mini Project) with **3 versioned backend releases** — currently defaulting to **PHP 8.3 + Oracle 11g XE / MySQL (InnoDB)** with no XAMPP required, plus preserved **Python 3** and **Node.js** releases below.
 
 ## Releases & Reference Guides (3 Versions)
 
