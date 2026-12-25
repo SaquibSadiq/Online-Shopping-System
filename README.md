@@ -1,32 +1,30 @@
 # Online Shopping Management System (DBMS Mini Project)
 
-Full-stack implementation of the **Online Shopping Management System** running **without Node.js, XAMPP, or PHP** — built directly on **Oracle Database 11g XE** + a **pure Python 3 backend** (zero third-party `pip` dependencies!). Equivalent MySQL (InnoDB) SQL scripts are also included.
+Full-stack implementation of the **Online Shopping Management System** built with the classic **PHP 8 + Oracle 11g XE / MySQL (InnoDB)** stack — **no Node.js, no Python, and no XAMPP required**.
 
 ## Releases
 
-| Release | Backend Stack | Notes |
+| Release | Backend Stack | Database Support |
 | --- | --- | --- |
-| **`v1.0.0 (Backend Node JS)`** | Node.js `http` + `sqlplus.exe` bridge | Original implementation preserved in tag `v1.0.0` |
-| **`v2.0.0 (Backend Python — No Node JS)`** | Python 3 stdlib `ThreadingHTTPServer` + `sqlplus.exe` bridge | Current `main` branch — zero Node.js, zero `npm`, zero `pip install` |
+| **`v3.0.0 (Backend PHP — Oracle & MySQL)`** *(Latest / `main`)* | **PHP 8.3** (`router.php`, `api.php`, `db.php`) | **Oracle 11g XE** (default) **& MySQL InnoDB** (via PDO) |
+| **`v2.0.0 (Backend Python — No Node JS)`** | Python 3 stdlib (`server.py`, `db.py`) | Oracle 11g XE |
+| **`v1.0.0 (Backend Node JS)`** | Node.js `http` (`server.js`, `db.js`) | Oracle 11g XE |
 
 ## Project Structure
 
-- `server.py` — Multi-threaded HTTP server (`ThreadingHTTPServer`) serving the REST API and static frontend on port `3000`.
-- `db.py` — Pure Python Oracle 11g XE bridge using `sqlplus.exe` (`subprocess.run`) with named `:bind` escaping, `DBMS_SQL` JSON serialization, and automatic `.env` support.
+- `router.php` — Front controller for PHP's built-in server (`php -S localhost:3000 router.php`), routing `/api/*` to `api.php` and serving `public/` safely.
+- `api.php` — All 13 REST API endpoints written in pure PHP with Bearer token sessions, input validation, and unified error mapping.
+- `db.php` — Dual-driver database bridge:
+  - **`oracle` (default):** Connects to Oracle 11g XE via `sqlplus.exe` (`proc_open`) with `:bind` literal escaping and `DBMS_SQL` JSON output (zero OCI8 DLL setup).
+  - **`mysql`:** Connects to MySQL / MariaDB (InnoDB) via standard PHP `PDO` prepared statements and transactions.
+- `start.ps1` — One-click PowerShell launcher (`.\start.ps1`) that finds `php.exe` automatically and starts the server.
 - `public/` — 4-screen web UI: **Product Catalog**, **Orders & Payment**, **Admin Panel**, and **Login / Register**.
-- `sql/oracle_schema.sql` — 5 normalized tables (`Customer`, `Product`, `Orders`, `Order_Items`, `Payment`), sequences, auto-increment triggers, `check_stock`, `reduce_stock`, `restore_stock` triggers, `order_summary` & `low_stock_products` views, and `place_order` & `get_customer_orders` stored procedures.
-- `sql/oracle_seed.sql` — Sample customers, products, and initial orders via `place_order`.
+- `sql/oracle_schema.sql` & `sql/oracle_seed.sql` — 5 normalized tables, 5 sequences, 8 triggers (`check_stock`, `reduce_stock`, `restore_stock` + auto-ID triggers), 2 views, and 2 stored procedures.
 - `sql/mysql_schema.sql` & `sql/mysql_seed.sql` — Complete MySQL (InnoDB) equivalents.
-- `scripts/init-oracle.ps1` — Creates/resets the `online_shopping` Oracle schema and seeds sample data.
-- `.env.example` — Template for customizing `ORACLE_CONN`, `SQLPLUS_BIN`, `PORT`, and `HOST`.
-- `requirements.txt` — Documents zero third-party dependencies (Python 3.9+ stdlib only).
+- `scripts/init-oracle.ps1` — Initializes/resets the `online_shopping` Oracle XE schema and seeds sample data.
+- `.env.example` — Template to switch between `DB_DRIVER=oracle` and `DB_DRIVER=mysql` or change ports/credentials.
 
-## Prerequisites
-
-1. **Python 3.9+** installed and on `PATH`
-2. **Oracle Database 11g XE** running (`OracleServiceXE` and `OracleXETNSListener`) with `sqlplus` available
-
-## Running the Project (No Node.js)
+## Running the Project (PHP + Oracle 11g XE)
 
 ```powershell
 cd "<project-directory>"
@@ -34,37 +32,35 @@ cd "<project-directory>"
 # (Optional) Initialize or reset the Oracle XE schema & seed data
 powershell -ExecutionPolicy Bypass -File scripts/init-oracle.ps1
 
-# Start the Python backend (http://localhost:3000)
-python server.py
+# Start the PHP server at http://localhost:3000
+.\start.ps1
+# OR directly if php is already on PATH:
+php -S localhost:3000 router.php
 ```
 
-## Optional Configuration
+## Switching to MySQL (InnoDB)
 
-Copy `.env.example` to `.env` if you want to override defaults:
-
-```env
-ORACLE_CONN=online_shopping/shopping123@XE
-SQLPLUS_BIN=C:\oraclexe\app\oracle\product\11.2.0\server\bin\sqlplus.exe
-PORT=3000
-HOST=0.0.0.0
-```
+1. Import `sql/mysql_schema.sql` and `sql/mysql_seed.sql` into your MySQL server.
+2. Copy `.env.example` to `.env` and set:
+   ```env
+   DB_DRIVER=mysql
+   MYSQL_HOST=127.0.0.1
+   MYSQL_PORT=3306
+   MYSQL_DB=online_shopping
+   MYSQL_USER=root
+   MYSQL_PASSWORD=
+   ```
+3. Restart `.\start.ps1`.
 
 ## Demo Customer Account
 
 - **Email:** `rahul@example.com`
 - **Password:** `rahul123`
 
-## Switching Back to the Original Node.js Release
+## Switching Between Releases
 
 ```powershell
-git checkout v1.0.0
+git checkout v3.0.0   # PHP (Oracle + MySQL)
+git checkout v2.0.0   # Python (Oracle)
+git checkout v1.0.0   # Node.js (Oracle)
 ```
-
-## API Overview
-
-- `GET /api/health` — Verify Oracle XE connectivity
-- `POST /api/auth/register` • `POST /api/auth/login` • `POST /api/auth/logout` • `GET /api/auth/me`
-- `GET /api/products` — Query params: `category`, `q`, `inStockOnly`
-- `POST /api/orders` — Single-item via `place_order` stored procedure; multi-item via atomic PL/SQL transaction
-- `GET /api/orders/my` • `POST /api/orders/:id/cancel`
-- `GET /api/admin/dashboard` • `POST /api/admin/products` • `PATCH /api/admin/products/:id/restock` • `PATCH /api/admin/orders/:id/status`
