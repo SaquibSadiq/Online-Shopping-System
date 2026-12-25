@@ -13,7 +13,8 @@ venv/
 
 # Generated / local-only reports (contain local machine or team details)
 Online_Shopping_System_Team_Guide*.pdf
-*.pdf
+/*.pdf
+!docs/*.pdf
 
 # OS & editor files
 .DS_Store

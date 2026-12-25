@@ -2,13 +2,15 @@
 
 Full-stack implementation of the **Online Shopping Management System** built with the classic **PHP 8 + Oracle 11g XE / MySQL (InnoDB)** stack — **no Node.js, no Python, and no XAMPP required**.
 
-## Releases
+## Releases & Reference Guides (3 Versions)
 
-| Release | Backend Stack | Database Support |
-| --- | --- | --- |
-| **`v3.0.0 (Backend PHP — Oracle & MySQL)`** *(Latest / `main`)* | **PHP 8.3** (`router.php`, `api.php`, `db.php`) | **Oracle 11g XE** (default) **& MySQL InnoDB** (via PDO) |
-| **`v2.0.0 (Backend Python — No Node JS)`** | Python 3 stdlib (`server.py`, `db.py`) | Oracle 11g XE |
-| **`v1.0.0 (Backend Node JS)`** | Node.js `http` (`server.js`, `db.js`) | Oracle 11g XE |
+All **3 versions** are preserved in the [Releases](https://github.com/SaquibSadiq/Online-Shopping-System/releases) section with sanitized public reference PDFs inside [`docs/`](docs/):
+
+| Release | Backend Tech Stack | Database Support | Reference PDF |
+| --- | --- | --- | --- |
+| **[`v3.0.0 (Backend PHP — Oracle & MySQL)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v3.0.0)** *(Latest / `main`)* | **PHP 8.3** (`router.php`, `api.php`, `db.php`) | **Oracle 11g XE** (default) **& MySQL InnoDB** (via PDO) | [`Online_Shopping_System_Guide_v3_PHP.pdf`](docs/Online_Shopping_System_Guide_v3_PHP.pdf) |
+| **[`v2.0.0 (Backend Python — No Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v2.0.0)** | **Python 3 stdlib** (`server.py`, `db.py`) | **Oracle 11g XE** | [`Online_Shopping_System_Guide_v2_Python.pdf`](docs/Online_Shopping_System_Guide_v2_Python.pdf) |
+| **[`v1.0.0 (Backend Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v1.0.0)** | **Node.js `http`** (`server.js`, `db.js`) | **Oracle 11g XE** | [`Online_Shopping_System_Guide_v1_NodeJS.pdf`](docs/Online_Shopping_System_Guide_v1_NodeJS.pdf) |
 
 ## Project Structure
 
