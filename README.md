@@ -6,6 +6,18 @@ All three versions share the exact same **4-screen web UI** (`public/`), **13 RE
 
 ---
 
+## Database Diagrams
+
+### ER Diagram (Chen Notation)
+
+![Online Shopping Management System ER Diagram](docs/diagrams/er_diagram.svg)
+
+### Relational Schema Diagram
+
+![Online Shopping Management System Schema Diagram](docs/diagrams/schema_diagram.svg)
+
+---
+
 ## Releases & Reference Guides
 
 | Release | Backend Tech Stack | Database Support | Guide (`docs/`) | Release Asset |
