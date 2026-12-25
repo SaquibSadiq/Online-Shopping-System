@@ -8,9 +8,9 @@ All **3 versions** are preserved in the [Releases](https://github.com/SaquibSadi
 
 | Release | Backend Tech Stack | Database Support | Reference PDF |
 | --- | --- | --- | --- |
-| **[`v3.0.0 (Backend PHP — Oracle & MySQL)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v3.0.0)** *(Latest / `main`)* | **PHP 8.3** (`router.php`, `api.php`, `db.php`) | **Oracle 11g XE** (default) **& MySQL InnoDB** (via PDO) | [`Online_Shopping_System_Guide_v3_PHP.pdf`](docs/Online_Shopping_System_Guide_v3_PHP.pdf) |
-| **[`v2.0.0 (Backend Python — No Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v2.0.0)** | **Python 3 stdlib** (`server.py`, `db.py`) | **Oracle 11g XE** | [`Online_Shopping_System_Guide_v2_Python.pdf`](docs/Online_Shopping_System_Guide_v2_Python.pdf) |
-| **[`v1.0.0 (Backend Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v1.0.0)** | **Node.js `http`** (`server.js`, `db.js`) | **Oracle 11g XE** | [`Online_Shopping_System_Guide_v1_NodeJS.pdf`](docs/Online_Shopping_System_Guide_v1_NodeJS.pdf) |
+| **[`v3.0.0 (Backend PHP — Oracle & MySQL)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v3.0.0)** *(Latest / `main`)* | **PHP 8.3** (`router.php`, `api.php`, `db.php`) | **Oracle 11g XE** (default) **& MySQL InnoDB** (via PDO) | [`PHP.pdf`](docs/PHP.pdf) |
+| **[`v2.0.0 (Backend Python — No Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v2.0.0)** | **Python 3 stdlib** (`server.py`, `db.py`) | **Oracle 11g XE** | [`Python.pdf`](docs/Python.pdf) |
+| **[`v1.0.0 (Backend Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v1.0.0)** | **Node.js `http`** (`server.js`, `db.js`) | **Oracle 11g XE** | [`NodeJS.pdf`](docs/NodeJS.pdf) |
 
 ## Project Structure
 
