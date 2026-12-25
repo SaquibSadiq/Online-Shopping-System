@@ -1,5 +1,14 @@
 # Online Shopping Management System (DBMS Mini Project)
 
+![Latest Release](https://img.shields.io/github/v/release/SaquibSadiq/Online-Shopping-System?style=for-the-badge&color=d6ff00&labelColor=0e0e0e)
+![License](https://img.shields.io/github/license/SaquibSadiq/Online-Shopping-System?style=for-the-badge&color=0e0e0e&labelColor=555)
+![Stars](https://img.shields.io/github/stars/SaquibSadiq/Online-Shopping-System?style=for-the-badge&color=ff3b00&labelColor=0e0e0e)
+![PHP 8.3](https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Python 3](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Oracle 11g XE](https://img.shields.io/badge/Oracle-11g%20XE-F80000?style=for-the-badge&logo=oracle&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-InnoDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+
 Full-stack implementation of the **Online Shopping Management System** (DBMS Mini Project) with **3 versioned backend releases** — currently defaulting to **PHP 8.3 + Oracle 11g XE / MySQL (InnoDB)** with no XAMPP required, plus preserved **Python 3** and **Node.js** releases below.
 
 All three versions share the exact same **4-screen web UI** (`public/`), **13 REST API endpoints**, and **Oracle 11g XE / MySQL (InnoDB) relational database schema**.
@@ -205,3 +214,12 @@ EXEC place_order(1, 1, 999, 'UPI', :v_oid);        -- fails with ORA-20001
   ```
 - **Port `3000` already in use:** Set `PORT=3001` in `.env` or run `$env:PORT=3001` before starting the server.
 - **Reset database to clean seed data:** Run `powershell -ExecutionPolicy Bypass -File scripts/init-oracle.ps1`.
+
+---
+
+## Contributing & License
+
+- Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+- Licensed under the [MIT License](LICENSE).
+
+If this project helped you with your DBMS course, mini project, or viva preparation, consider giving it a ⭐ **star** so other students can find it!
