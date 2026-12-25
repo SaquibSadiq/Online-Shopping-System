@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Environment & local secrets
+.env
+.env.local
+*.local
+
+# Generated / local-only reports (contain local machine or team details)
+Online_Shopping_System_Team_Guide*.pdf
+*.pdf
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSMS // 026 — Online Shopping Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP INDUSTRIAL TELEMETRY TICKER -->
+  <div class="ticker-bar" aria-hidden="true">
+    <div class="ticker-track">
+      <span>ORACLE 11G XE // LIVE</span>
+      <span class="dot">&#9632;</span>
+      <span>NO XAMPP // PURE SQLPLUS + NODE</span>
+      <span class="dot">&#9632;</span>
+      <span>TRIGGERS: CHECK_STOCK + REDUCE_STOCK + RESTORE_STOCK</span>
+      <span class="dot">&#9632;</span>
+      <span>ATOMIC PROC: PLACE_ORDER()</span>
+      <span class="dot">&#9632;</span>
+      <span>VIEWS: ORDER_SUMMARY + LOW_STOCK_PRODUCTS</span>
+      <span class="dot">&#9632;</span>
+      <span>ORACLE 11G XE // LIVE</span>
+      <span class="dot">&#9632;</span>
+      <span>NO XAMPP // PURE SQLPLUS + NODE</span>
+      <span class="dot">&#9632;</span>
+      <span>TRIGGERS: CHECK_STOCK + REDUCE_STOCK + RESTORE_STOCK</span>
+      <span class="dot">&#9632;</span>
+      <span>ATOMIC PROC: PLACE_ORDER()</span>
+    </div>
+  </div>
+
+  <!-- HEADER / COMMAND BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">OSMS<span class="ver">//26</span></div>
+      <div>
+        <h1>ONLINE SHOPPING SYSTEM</h1>
+        <p class="subtitle">DBMS MINI PROJECT &bull; ORACLE 11G XE &bull; ATOMIC INVENTORY</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Primary Navigation">
+      <button class="tab-btn active" data-screen="catalog">01 CATALOG</button>
+      <button class="tab-btn" data-screen="orders">02 ORDERS &amp; PAY</button>
+      <button class="tab-btn" data-screen="admin">03 ADMIN OPS</button>
+      <button class="tab-btn" data-screen="auth" id="authTabBtn">04 LOGIN / JOIN</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-trigger" id="openCartBtn" type="button" title="Open Cart Drawer">
+        <span>BAG</span>
+        <span id="cartCount" class="pill">0</span>
+      </button>
+      <div class="user-bar" id="userBar">
+        <span id="userLabel" class="user-chip">GUEST</span>
+        <button class="btn btn-sm btn-danger hidden" id="logoutBtn" type="button">EXIT</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- SCREEN 1: PRODUCT CATALOG -->
+    <section id="screen-catalog" class="screen active">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="hero-kicker">
+            <span class="volt-tag">LIVE INVENTORY // ORACLE XE</span>
+            <span class="mono-tag">SQL_TRIGGERS: ARMED</span>
+          </div>
+          <h2 class="hero-title">RAW HARDWARE.<br/>STREET GEAR.<br/>ATOMIC CHECKOUT.</h2>
+          <p class="hero-desc">
+            Every order executes inside an Oracle PL/SQL transaction with real-time <code>check_stock</code> validation,
+            instant <code>reduce_stock</code> deduction, and automatic <code>restore_stock</code> on cancellation.
+          </p>
+          <div class="hero-stats" id="heroStats">
+            <div class="stat-box"><span class="stat-num" id="statSkus">--</span><span class="stat-lbl">ACTIVE SKUS</span></div>
+            <div class="stat-box"><span class="stat-num" id="statCats">--</span><span class="stat-lbl">CATEGORIES</span></div>
+            <div class="stat-box"><span class="stat-num" id="statLow">--</span><span class="stat-lbl">LOW STOCK</span></div>
+          </div>
+        </div>
+
+        <div class="hero-spotlight" id="heroSpotlight">
+          <div class="spotlight-label">FEATURED DROP</div>
+          <div id="spotlightBody" class="spotlight-body">Loading spotlight...</div>
+        </div>
+      </div>
+
+      <!-- FILTER & CATEGORY BAR -->
+      <div class="control-deck">
+        <div class="category-pills" id="categoryPills"></div>
+        <div class="filters">
+          <input type="search" id="searchInput" placeholder="SEARCH SKUS OR TAGS..." />
+          <select id="categorySelect" class="hidden" aria-label="Category Filter">
+            <option value="All">All Categories</option>
+          </select>
+          <select id="sortSelect" aria-label="Sort Products">
+            <option value="default">SORT: FEATURED</option>
+            <option value="price-asc">PRICE: LOW &rarr; HIGH</option>
+            <option value="price-desc">PRICE: HIGH &rarr; LOW</option>
+            <option value="stock-asc">STOCK: LOWEST FIRST</option>
+          </select>
+          <label class="checkbox-label">
+            <input type="checkbox" id="inStockOnly" checked />
+            <span>IN STOCK ONLY</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <!-- SCREEN 2: ORDERS & PAYMENT -->
+    <section id="screen-orders" class="screen">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>CART &amp; ATOMIC CHECKOUT</h2>
+            <span class="mono-tag">PROC: PLACE_ORDER</span>
+          </div>
+          <p class="muted">Executes <code>place_order</code> / PL/SQL transaction with <code>check_stock</code> &amp; <code>reduce_stock</code> triggers.</p>
+          <div id="cartItems" class="cart-list"></div>
+          <div class="cart-footer">
+            <div class="total-row">
+              <span>TOTAL AMOUNT</span>
+              <strong id="cartTotal" class="mono-price">&#8377;0.00</strong>
+            </div>
+            <div class="form-group">
+              <label for="paymentMode">PAYMENT MODE</label>
+              <select id="paymentMode">
+                <option value="UPI">UPI</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="Net Banking">Net Banking</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+              </select>
+            </div>
+            <button id="checkoutBtn" class="btn btn-volt btn-block" type="button">EXECUTE PLACE_ORDER &rarr;</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="panel-header compact">
+            <div>
+              <h2>MY ORDER HISTORY</h2>
+              <p class="muted">Loaded via <code>get_customer_orders</code> &amp; customer-scoped query.</p>
+            </div>
+            <button id="refreshOrdersBtn" class="btn btn-sm btn-outline" type="button">REFRESH</button>
+          </div>
+          <div id="myOrdersList" class="orders-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: ADMIN PANEL -->
+    <section id="screen-admin" class="screen">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>ADD NEW PRODUCT</h2>
+            <span class="mono-tag">INSERT INTO PRODUCT</span>
+          </div>
+          <form id="addProductForm" class="stack-form">
+            <div class="form-group">
+              <label>PRODUCT NAME</label>
+              <input type="text" id="newProdName" required placeholder="e.g. Mechanical Macro Pad" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>CATEGORY</label>
+                <input type="text" id="newProdCategory" required placeholder="Electronics" />
+              </div>
+              <div class="form-group">
+                <label>PRICE (&#8377;)</label>
+                <input type="number" id="newProdPrice" step="0.01" min="1" required placeholder="1999" />
+              </div>
+              <div class="form-group">
+                <label>STOCK</label>
+                <input type="number" id="newProdStock" min="0" required placeholder="10" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>IMAGE URL (WEB)</label>
+              <input type="url" id="newProdImage" placeholder="https://..." />
+            </div>
+            <button type="submit" class="btn btn-primary">+ ADD TO CATALOG</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>LOW STOCK ALERTS</h2>
+            <span class="mono-tag">VIEW: LOW_STOCK_PRODUCTS</span>
+          </div>
+          <p class="muted">Products with 5 or fewer units remaining in Oracle inventory.</p>
+          <div id="lowStockList" class="table-wrap"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>ORDER &amp; PAYMENT CONTROL</h2>
+          <span class="mono-tag">VIEW: ORDER_SUMMARY</span>
+        </div>
+        <div id="adminOrdersTable" class="table-wrap"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>SALES BY PRODUCT</h2>
+            <span class="mono-tag">SQL: GROUP BY</span>
+          </div>
+          <div id="salesByProductTable" class="table-wrap"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>ELECTRONICS BUYERS</h2>
+            <span class="mono-tag">SQL: EXISTS SUBQUERY</span>
+          </div>
+          <div id="electronicsBuyersTable" class="table-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: LOGIN / REGISTER -->
+    <section id="screen-auth" class="screen">
+      <div class="grid-2 auth-grid">
+        <div class="card auth-card">
+          <div class="card-head">
+            <h2>CUSTOMER SIGN IN</h2>
+            <span class="volt-tag">SESSION AUTH</span>
+          </div>
+          <form id="loginForm" class="stack-form">
+            <div class="form-group">
+              <label>EMAIL</label>
+              <input type="email" id="loginEmail" required placeholder="rahul@example.com" />
+            </div>
+            <div class="form-group">
+              <label>PASSWORD</label>
+              <input type="password" id="loginPassword" required placeholder="••••••••" />
+            </div>
+            <button type="submit" class="btn btn-primary">SIGN IN &rarr;</button>
+          </form>
+          <div class="demo-box">
+            <span>DEMO ACCOUNT: <strong>RAHUL SHARMA</strong></span>
+            <button id="demoLoginBtn" class="btn btn-sm btn-volt" type="button">AUTO-FILL DEMO</button>
+          </div>
+        </div>
+
+        <div class="card auth-card">
+          <div class="card-head">
+            <h2>CREATE ACCOUNT</h2>
+            <span class="mono-tag">INSERT INTO CUSTOMER</span>
+          </div>
+          <form id="registerForm" class="stack-form">
+            <div class="form-group">
+              <label>FULL NAME</label>
+              <input type="text" id="regName" required placeholder="Priya Nair" />
+            </div>
+            <div class="form-group">
+              <label>EMAIL</label>
+              <input type="email" id="regEmail" required placeholder="priya@example.com" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>PHONE</label>
+                <input type="text" id="regPhone" placeholder="9876500000" />
+              </div>
+              <div class="form-group">
+                <label>PASSWORD</label>
+                <input type="password" id="regPassword" required placeholder="Min 4 chars" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>ADDRESS</label>
+              <input type="text" id="regAddress" placeholder="Bengaluru, KA" />
+            </div>
+            <button type="submit" class="btn btn-volt">CREATE ACCOUNT &rarr;</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SLIDE-OVER CART DRAWER -->
+  <div id="cartDrawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="mono-tag">ORACLE TRANSACTION</span>
+        <h3>SHOPPING BAG</h3>
+      </div>
+      <button id="closeCartBtn" class="btn btn-sm btn-outline" type="button">CLOSE [X]</button>
+    </div>
+    <div id="drawerCartItems" class="drawer-items"></div>
+    <div class="drawer-foot">
+      <div class="total-row">
+        <span>TOTAL</span>
+        <strong id="drawerCartTotal" class="mono-price">&#8377;0.00</strong>
+      </div>
+      <div class="form-group">
+        <label for="drawerPaymentMode">PAYMENT MODE</label>
+        <select id="drawerPaymentMode">
+          <option value="UPI">UPI</option>
+          <option value="Credit Card">Credit Card</option>
+          <option value="Debit Card">Debit Card</option>
+          <option value="Net Banking">Net Banking</option>
+          <option value="Cash on Delivery">Cash on Delivery</option>
+        </select>
+      </div>
+      <button id="drawerCheckoutBtn" class="btn btn-volt btn-block" type="button">PLACE ORDER NOW &rarr;</button>
+    </div>
+  </aside>
+
+  <!-- PRODUCT QUICK VIEW MODAL -->
+  <div id="quickModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button id="closeModalBtn" class="modal-close" type="button">[X]</button>
+      <div id="quickModalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

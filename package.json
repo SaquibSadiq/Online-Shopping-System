@@ -1,0 +1,13 @@
+{
+  "name": "online-shopping-system",
+  "version": "1.0.0",
+  "description": "Online Shopping Management System (DBMS Mini Project) running on Oracle XE + Node.js without XAMPP",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "powershell -ExecutionPolicy Bypass -File scripts/init-oracle.ps1"
+  },
+  "dependencies": {
+    "oracledb": "^6.7.0"
+  }
+}
