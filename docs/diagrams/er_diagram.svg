@@ -68,13 +68,13 @@
   </g>
 
   <!-- Relationship lines -->
-  <!-- Customer -- places -- Orders -->
+  <!-- Customer - places - Orders -->
   <line x1="280" y1="270" x2="565" y2="270" stroke="#0e0e0e" stroke-width="2.8"/>
-  <!-- Orders -- contains -- Order_Items -->
+  <!-- Orders - contains - Order_Items -->
   <line x1="640" y1="300" x2="640" y2="510" stroke="#0e0e0e" stroke-width="2.8"/>
-  <!-- Order_Items -- includes -- Product -->
+  <!-- Order_Items - includes - Product -->
   <line x1="720" y1="540" x2="995" y2="540" stroke="#0e0e0e" stroke-width="2.8"/>
-  <!-- Orders -- paid_by -- Payment -->
+  <!-- Orders - paid_by - Payment -->
   <polyline points="565,286 385,286 385,540 280,540" fill="none" stroke="#0e0e0e" stroke-width="2.8"/>
 
   <!-- Cardinality Badges -->
