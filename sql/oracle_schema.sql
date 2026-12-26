@@ -64,8 +64,7 @@ CREATE TABLE Product (
     name           VARCHAR2(60) NOT NULL,
     category       VARCHAR2(30),
     price          NUMBER(10, 2) NOT NULL CHECK (price > 0),
-    stock_quantity NUMBER NOT NULL CHECK (stock_quantity >= 0),
-    image_url      VARCHAR2(500)
+    stock_quantity NUMBER NOT NULL CHECK (stock_quantity >= 0)
 );
 
 CREATE OR REPLACE TRIGGER trg_product_bi

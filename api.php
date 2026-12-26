@@ -245,7 +245,7 @@ try {
             $conditions[] = 'stock_quantity > 0';
         }
         $where = !empty($conditions) ? 'WHERE ' . implode(' AND ', $conditions) : '';
-        $prodSql = "SELECT product_id, name, category, price, stock_quantity, image_url FROM Product $where ORDER BY product_id ASC";
+        $prodSql = "SELECT product_id, name, category, price, stock_quantity FROM Product $where ORDER BY product_id ASC";
         $catSql = 'SELECT DISTINCT category FROM Product WHERE category IS NOT NULL ORDER BY category ASC';
 
         if ($driver === 'mysql') {
@@ -459,8 +459,6 @@ try {
         $category = trim((string)($b['category'] ?? 'General'));
         $price = (float)($b['price'] ?? 0);
         $stock = isset($b['stock_quantity']) ? (int)$b['stock_quantity'] : -1;
-        $imageUrl = trim((string)($b['image_url'] ?? ''));
-        $imageUrl = $imageUrl !== '' ? $imageUrl : null;
 
         if ($name === '' || $price <= 0 || $stock < 0) {
             send_json(400, ['error' => 'Valid name, positive price, and non-negative stock are required.']);
@@ -468,8 +466,8 @@ try {
 
         if ($driver === 'mysql') {
             $pdo = mysql_pdo();
-            $pdo->prepare('INSERT INTO Product (name, category, price, stock_quantity, image_url) VALUES (:name, :category, :price, :stock, :img)')
-                ->execute(['name' => $name, 'category' => $category, 'price' => $price, 'stock' => $stock, 'img' => $imageUrl]);
+            $pdo->prepare('INSERT INTO Product (name, category, price, stock_quantity) VALUES (:name, :category, :price, :stock)')
+                ->execute(['name' => $name, 'category' => $category, 'price' => $price, 'stock' => $stock]);
             send_json(201, ['product_id' => (int)$pdo->lastInsertId()]);
         }
 
@@ -477,14 +475,14 @@ try {
             "DECLARE
                v_id NUMBER;
              BEGIN
-               INSERT INTO Product (name, category, price, stock_quantity, image_url)
-               VALUES (:name, :category, :price, :stock_quantity, :image_url)
+               INSERT INTO Product (name, category, price, stock_quantity)
+               VALUES (:name, :category, :price, :stock_quantity)
                RETURNING product_id INTO v_id;
                COMMIT;
                DBMS_OUTPUT.PUT_LINE('__ID__' || v_id);
              END;
              /",
-            ['name' => $name, 'category' => $category, 'price' => $price, 'stock_quantity' => $stock, 'image_url' => $imageUrl]
+            ['name' => $name, 'category' => $category, 'price' => $price, 'stock_quantity' => $stock]
         );
         $pid = preg_match('/__ID__(\d+)/', $out, $m) ? (int)$m[1] : null;
         send_json(201, ['product_id' => $pid]);

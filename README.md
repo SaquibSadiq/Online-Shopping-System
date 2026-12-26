@@ -31,9 +31,9 @@ All three versions share the exact same **4-screen web UI** (`public/`), **13 RE
 
 | Release | Backend Tech Stack | Database Support | Guide (`docs/`) | Release Asset |
 | --- | --- | --- | --- | --- |
-| **[`v3.0.0 (Backend PHP — Oracle & MySQL)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v3.0.0)** *(Latest / `main`)* | **PHP 8.3** (`router.php`, `api.php`, `db.php`) | **Oracle 11g XE** (default) **& MySQL InnoDB** (via PDO) | [`Project V3_PHP.pdf`](docs/Project%20V3_PHP.pdf) | [Download PDF](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v3.0.0/Project.V3_PHP.pdf) |
-| **[`v2.0.0 (Backend Python — No Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v2.0.0)** | **Python 3 stdlib** (`server.py`, `db.py`) | **Oracle 11g XE** | [`Project V2_Python.pdf`](docs/Project%20V2_Python.pdf) | [Download PDF](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v2.0.0/Project.V2_Python.pdf) |
-| **[`v1.0.0 (Backend Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v1.0.0)** | **Node.js `http`** (`server.js`, `db.js`) | **Oracle 11g XE** | [`Project V1_NodeJS.pdf`](docs/Project%20V1_NodeJS.pdf) | [Download PDF](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v1.0.0/Project.V1_NodeJS.pdf) |
+| **[`v3.0.1 (Backend PHP — Oracle & MySQL)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v3.0.1)** *(Latest / `main`)* | **PHP 8.3** (`router.php`, `api.php`, `db.php`) | **Oracle 11g XE** (default) **& MySQL InnoDB** (via PDO) | [`Project V3_PHP.pdf`](docs/Project%20V3_PHP.pdf) | [Download PDF](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v3.0.0/Project.V3_PHP.pdf) |
+| **[`v2.0.1 (Backend Python — No Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v2.0.1)** | **Python 3 stdlib** (`server.py`, `db.py`) | **Oracle 11g XE** | [`Project V2_Python.pdf`](docs/Project%20V2_Python.pdf) | [Download PDF](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v2.0.0/Project.V2_Python.pdf) |
+| **[`v1.0.1 (Backend Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v1.0.1)** | **Node.js `http`** (`server.js`, `db.js`) | **Oracle 11g XE** | [`Project V1_NodeJS.pdf`](docs/Project%20V1_NodeJS.pdf) | [Download PDF](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v1.0.0/Project.V1_NodeJS.pdf) |
 
 ---
 
@@ -41,7 +41,7 @@ All three versions share the exact same **4-screen web UI** (`public/`), **13 RE
 
 - **`sql/oracle_schema.sql` & `sql/oracle_seed.sql`** — Oracle 11g XE schema & seed data.
 - **`sql/mysql_schema.sql` & `sql/mysql_seed.sql`** — Equivalent MySQL (InnoDB) schema & seed data.
-- **5 Normalized Tables:** `Customer`, `Product`, `Orders`, `Order_Items`, `Payment` (1:1 `Orders`–`Payment` enforced via `UNIQUE` FK).
+- **5 Normalized Tables:** `Customer`, `Product`, `Orders`, `Order_Items`, `Payment` (1:1 `Orders`–`Payment` enforced via `UNIQUE` FK), matching the ER and relational schema diagrams strictly. Product images are mapped client-side in `public/app.js`.
 - **Auto-Increment:** 5 sequences + 5 `BEFORE INSERT` triggers on Oracle 11g XE (`AUTO_INCREMENT` in MySQL).
 - **Business Triggers:**
   - `check_stock` — Locks the product row (`FOR UPDATE`) and raises `ORA-20001: Not enough stock available` if ordered quantity exceeds stock.
@@ -120,7 +120,7 @@ A zero-dependency **Python 3 standard library** backend targeting **Oracle 11g X
 ```powershell
 git clone https://github.com/SaquibSadiq/Online-Shopping-System.git
 cd Online-Shopping-System
-git checkout v2.0.0
+git checkout v2.0.1
 
 # (Optional) Initialize or reset Oracle XE schema & seed data
 powershell -ExecutionPolicy Bypass -File scripts/init-oracle.ps1
@@ -151,7 +151,7 @@ The original **Node.js** implementation connected directly to **Oracle 11g XE** 
 ```powershell
 git clone https://github.com/SaquibSadiq/Online-Shopping-System.git
 cd Online-Shopping-System
-git checkout v1.0.0
+git checkout v1.0.1
 
 # (Optional) Initialize or reset Oracle XE schema & seed data
 npm run init-db
