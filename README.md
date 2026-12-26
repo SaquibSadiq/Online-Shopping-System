@@ -31,9 +31,9 @@ All three versions share the exact same **4-screen web UI** (`public/`), **13 RE
 
 | Release | Backend Tech Stack | Database Support | Guide (`docs/`) | Release Asset |
 | --- | --- | --- | --- | --- |
-| **[`v3.0.1 (Backend PHP — Oracle & MySQL)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v3.0.1)** *(Latest / `main`)* | **PHP 8.3** (`router.php`, `api.php`, `db.php`) | **Oracle 11g XE** (default) **& MySQL InnoDB** (via PDO) | [`Project V3_PHP.pdf`](docs/Project%20V3_PHP.pdf) | [Download PDF](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v3.0.0/Project.V3_PHP.pdf) |
-| **[`v2.0.1 (Backend Python — No Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v2.0.1)** | **Python 3 stdlib** (`server.py`, `db.py`) | **Oracle 11g XE** | [`Project V2_Python.pdf`](docs/Project%20V2_Python.pdf) | [Download PDF](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v2.0.0/Project.V2_Python.pdf) |
-| **[`v1.0.1 (Backend Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v1.0.1)** | **Node.js `http`** (`server.js`, `db.js`) | **Oracle 11g XE** | [`Project V1_NodeJS.pdf`](docs/Project%20V1_NodeJS.pdf) | [Download PDF](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v1.0.0/Project.V1_NodeJS.pdf) |
+| **[`v3.0.1 (Backend PHP — Oracle & MySQL)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v3.0.1)** *(Latest / `main`)* | **PHP 8.3** (`router.php`, `api.php`, `db.php`) | **Oracle 11g XE** (default) **& MySQL InnoDB** (via PDO) | [`Project V3_PHP.pdf`](docs/Project%20V3_PHP.pdf) | [Download PDF](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v3.0.1/Project.V3_PHP.pdf) |
+| **[`v2.0.1 (Backend Python — No Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v2.0.1)** | **Python 3 stdlib** (`server.py`, `db.py`) | **Oracle 11g XE** | [`Project V2_Python.pdf`](docs/Project%20V2_Python.pdf) | [Download PDF](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v2.0.1/Project.V2_Python.pdf) |
+| **[`v1.0.1 (Backend Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v1.0.1)** | **Node.js `http`** (`server.js`, `db.js`) | **Oracle 11g XE** | [`Project V1_NodeJS.pdf`](docs/Project%20V1_NodeJS.pdf) | [Download PDF](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v1.0.1/Project.V1_NodeJS.pdf) |
 
 ---
 
@@ -58,7 +58,7 @@ All three versions share the exact same **4-screen web UI** (`public/`), **13 RE
 The classic DBMS stack rebuilt in pure **PHP 8.3** — **no Node.js, no Python, and no XAMPP required**. Uses PHP's built-in development server and supports **both Oracle 11g XE (default) and MySQL InnoDB (via PDO)** through a single `.env` switch.
 
 - **Release:** [`v3.0.0 (Backend PHP — Oracle & MySQL)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v3.0.0)
-- **Guide:** [`docs/Project V3_PHP.pdf`](docs/Project%20V3_PHP.pdf) · [Release Asset](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v3.0.0/Project.V3_PHP.pdf)
+- **Guide:** [`docs/Project V3_PHP.pdf`](docs/Project%20V3_PHP.pdf) · [Release Asset](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v3.0.1/Project.V3_PHP.pdf)
 
 ### Key Files
 - `router.php` — Front controller for `php -S`, routing `/api/*` to `api.php` and serving `public/` with `realpath()` path-traversal protection.
@@ -105,7 +105,7 @@ php -S localhost:3000 router.php
 A zero-dependency **Python 3 standard library** backend targeting **Oracle 11g XE** — **no Node.js, no `npm`, no third-party `pip` packages, and no XAMPP/PHP**.
 
 - **Release:** [`v2.0.0 (Backend Python — No Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v2.0.0)
-- **Guide:** [`docs/Project V2_Python.pdf`](docs/Project%20V2_Python.pdf) · [Release Asset](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v2.0.0/Project.V2_Python.pdf)
+- **Guide:** [`docs/Project V2_Python.pdf`](docs/Project%20V2_Python.pdf) · [Release Asset](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v2.0.1/Project.V2_Python.pdf)
 
 ### Key Files
 - `server.py` — Multi-threaded `ThreadingHTTPServer` serving `public/` and all 13 `/api/*` routes with `threading.Lock()` sessions and `ThreadPoolExecutor` for parallel queries.
@@ -136,7 +136,7 @@ python server.py
 The original **Node.js** implementation connected directly to **Oracle 11g XE** without XAMPP or PHP.
 
 - **Release:** [`v1.0.0 (Backend Node JS)`](https://github.com/SaquibSadiq/Online-Shopping-System/releases/tag/v1.0.0)
-- **Guide:** [`docs/Project V1_NodeJS.pdf`](docs/Project%20V1_NodeJS.pdf) · [Release Asset](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v1.0.0/Project.V1_NodeJS.pdf)
+- **Guide:** [`docs/Project V1_NodeJS.pdf`](docs/Project%20V1_NodeJS.pdf) · [Release Asset](https://github.com/SaquibSadiq/Online-Shopping-System/releases/download/v1.0.1/Project.V1_NodeJS.pdf)
 
 ### Key Files
 - `server.js` — Node.js `http` server serving `public/` and all 13 `/api/*` routes with in-memory `Map` sessions.
