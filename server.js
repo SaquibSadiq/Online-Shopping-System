@@ -170,7 +170,7 @@ async function handleApi(req, res, url) {
 
       const whereClause = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
       const [products, cats] = await Promise.all([
-        queryRows(`SELECT product_id, name, category, price, stock_quantity, image_url FROM Product ${whereClause} ORDER BY product_id ASC`, binds),
+        queryRows(`SELECT product_id, name, category, price, stock_quantity FROM Product ${whereClause} ORDER BY product_id ASC`, binds),
         queryRows(`SELECT DISTINCT category FROM Product WHERE category IS NOT NULL ORDER BY category ASC`)
       ]);
       return sendJson(res, 200, {
@@ -318,7 +318,7 @@ async function handleApi(req, res, url) {
     }
 
     if (method === 'POST' && pathname === '/api/admin/products') {
-      const { name, category, price, stock_quantity, image_url } = await parseBody(req);
+      const { name, category, price, stock_quantity } = await parseBody(req);
       if (!name || Number(price) <= 0 || Number(stock_quantity) < 0) {
         return sendJson(res, 400, { error: 'Valid name, positive price, and non-negative stock are required.' });
       }
@@ -326,8 +326,8 @@ async function handleApi(req, res, url) {
         `DECLARE
            v_id NUMBER;
          BEGIN
-           INSERT INTO Product (name, category, price, stock_quantity, image_url)
-           VALUES (:name, :category, :price, :stock_quantity, :image_url)
+           INSERT INTO Product (name, category, price, stock_quantity)
+           VALUES (:name, :category, :price, :stock_quantity)
            RETURNING product_id INTO v_id;
            COMMIT;
            DBMS_OUTPUT.PUT_LINE('__ID__' || v_id);
@@ -337,8 +337,7 @@ async function handleApi(req, res, url) {
           name: name.trim(),
           category: (category || 'General').trim(),
           price: Number(price),
-          stock_quantity: Number(stock_quantity),
-          image_url: (image_url || '').trim() || null
+          stock_quantity: Number(stock_quantity)
         }
       );
       const m = out.match(/__ID__(\d+)/);

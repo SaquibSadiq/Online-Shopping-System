@@ -29,8 +29,7 @@ CREATE TABLE Product (
     name           VARCHAR(60) NOT NULL,
     category       VARCHAR(30),
     price          DECIMAL(10,2) NOT NULL CHECK (price > 0),
-    stock_quantity INT NOT NULL CHECK (stock_quantity >= 0),
-    image_url      VARCHAR(500)
+    stock_quantity INT NOT NULL CHECK (stock_quantity >= 0)
 ) ENGINE=InnoDB;
 
 CREATE TABLE Orders (

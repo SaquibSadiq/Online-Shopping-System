@@ -6,6 +6,32 @@ const state = {
   cart: []
 };
 
+// Static client-side image map so the DB Product table strictly matches the ER/Schema diagrams
+const PRODUCT_IMAGES = {
+  'AirPods Max Studio Silver': 'https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp',
+  'True Wireless Earbuds Pro': 'https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp',
+  'Echo Studio Smart Speaker': 'https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/thumbnail.webp',
+  'MacBook Pro 14 Space Grey': 'https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp',
+  'Zenbook Pro Dual Screen': 'https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp',
+  'iPad Mini Starlight Edition': 'https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/thumbnail.webp',
+  'Galaxy Tab S8+ AMOLED': 'https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/thumbnail.webp',
+  'Multi-Coil Mag Charger Pad': 'https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/thumbnail.webp',
+  'Air Jordan 1 Retro Red': 'https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/thumbnail.webp',
+  'Nike Pro Turf Sneakers': 'https://cdn.dummyjson.com/product-images/mens-shoes/nike-baseball-cleats/thumbnail.webp',
+  'Heavyweight Flannel Overshirt': 'https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/thumbnail.webp',
+  'Cyber Tech Graphic Tee': 'https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/thumbnail.webp',
+  'Chronograph Leather Watch': 'https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/thumbnail.webp',
+  'Automatic Steel Timepiece': 'https://cdn.dummyjson.com/product-images/mens-watches/longines-master-collection/thumbnail.webp',
+  'Matte Noir Shades': 'https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/thumbnail.webp',
+  'Retro Aviator Frames': 'https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/thumbnail.webp',
+  'Anodized Thermal Tumbler': 'https://cdn.dummyjson.com/product-images/kitchen-accessories/black-aluminium-cup/thumbnail.webp',
+  'Brutalist Ceramic Planter': 'https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/thumbnail.webp'
+};
+
+function getProductImage(product) {
+  return product?.image_url || PRODUCT_IMAGES[product?.name] || '';
+}
+
 const el = (id) => document.getElementById(id);
 
 function showToast(message, type = 'success') {
@@ -80,7 +106,7 @@ function renderSpotlight(products) {
   const pick = products.find((p) => p.stock_quantity > 0 && p.stock_quantity <= 6) || products[0];
   box.innerHTML = `
     <div class="spotlight-img-wrap">
-      <img src="${pick.image_url || ''}" alt="${pick.name}" onerror="this.style.display='none'" />
+      <img src="${getProductImage(pick)}" alt="${pick.name}" onerror="this.style.display='none'" />
     </div>
     <div class="spotlight-meta">
       <div>
@@ -173,8 +199,8 @@ async function loadProducts() {
             </div>
             <div class="prod-img-box" onclick="openQuickView(${p.product_id})">
               ${
-                p.image_url
-                  ? `<img src="${p.image_url}" alt="${p.name}" loading="lazy" onerror="this.alt='NO IMAGE';this.style.opacity='0.3'" />`
+                getProductImage(p)
+                  ? `<img src="${getProductImage(p)}" alt="${p.name}" loading="lazy" onerror="this.alt='NO IMAGE';this.style.opacity='0.3'" />`
                   : `<span class="mono-tag">NO IMAGE</span>`
               }
               <span class="stock-sticker ${stockClass}">${stockText}</span>
@@ -203,7 +229,7 @@ window.openQuickView = (productId) => {
   el('quickModalBody').innerHTML = `
     <div class="modal-grid">
       <div class="modal-img">
-        <img src="${p.image_url || ''}" alt="${p.name}" />
+        <img src="${getProductImage(p)}" alt="${p.name}" onerror="this.style.display='none'" />
       </div>
       <div class="stack-form">
         <span class="volt-tag" style="align-self:flex-start">SKU #${String(p.product_id).padStart(2, '0')} // ${p.category}</span>
@@ -603,8 +629,7 @@ el('addProductForm').addEventListener('submit', async (e) => {
         name: el('newProdName').value,
         category: el('newProdCategory').value,
         price: el('newProdPrice').value,
-        stock_quantity: el('newProdStock').value,
-        image_url: el('newProdImage').value
+        stock_quantity: el('newProdStock').value
       })
     });
     e.target.reset();
