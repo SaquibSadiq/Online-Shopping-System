@@ -19,11 +19,11 @@ All three versions share the exact same **4-screen web UI** (`public/`), **13 RE
 
 ### ER Diagram (Chen Notation)
 
-![Online Shopping Management System ER Diagram](docs/diagrams/er_diagram.svg)
+![Online Shopping Management System ER Diagram](docs/diagrams/er_diagram.jpg)
 
 ### Relational Schema Diagram
 
-![Online Shopping Management System Schema Diagram](docs/diagrams/schema_diagram.svg)
+![Online Shopping Management System Schema Diagram](docs/diagrams/schema_diagram.jpg)
 
 ---
 
