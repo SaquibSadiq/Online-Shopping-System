@@ -219,7 +219,7 @@ EXEC place_order(1, 1, 999, 'UPI', :v_oid);        -- fails with ORA-20001
 
 ## Contributors
 
-1. **[Muntasir H (@SaquibSadiq)](https://github.com/SaquibSadiq)**
+1. **[Saquib Sadiq (@SaquibSadiq)](https://github.com/SaquibSadiq)**
 2. **[@moiz-on-git](https://github.com/moiz-on-git)**
 3. **[@nrzprajapati-ux](https://github.com/nrzprajapati-ux)**
 
