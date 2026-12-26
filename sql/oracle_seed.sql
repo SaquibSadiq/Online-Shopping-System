@@ -13,60 +13,60 @@ VALUES ('Aisha Khan', 'aisha@example.com', '9845012345', 'Indiranagar, Bengaluru
 INSERT INTO Customer (name, email, phone, address, password)
 VALUES ('Vikram Patel', 'vikram@example.com', '9900112233', 'Koramangala, Bengaluru', 'vikram123');
 
--- Sample Products (18 items with verified web imagery)
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('AirPods Max Studio Silver', 'Audio', 5499.00, 14, 'https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp');
+-- Sample Products (18 items; product imagery is mapped client-side to match ER/schema)
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('AirPods Max Studio Silver', 'Audio', 5499.00, 14);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('True Wireless Earbuds Pro', 'Audio', 2499.00, 22, 'https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('True Wireless Earbuds Pro', 'Audio', 2499.00, 22);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('Echo Studio Smart Speaker', 'Audio', 3799.00, 5, 'https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('Echo Studio Smart Speaker', 'Audio', 3799.00, 5);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('MacBook Pro 14 Space Grey', 'Electronics', 89999.00, 6, 'https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('MacBook Pro 14 Space Grey', 'Electronics', 89999.00, 6);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('Zenbook Pro Dual Screen', 'Electronics', 74999.00, 3, 'https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('Zenbook Pro Dual Screen', 'Electronics', 74999.00, 3);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('iPad Mini Starlight Edition', 'Electronics', 42999.00, 9, 'https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('iPad Mini Starlight Edition', 'Electronics', 42999.00, 9);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('Galaxy Tab S8+ AMOLED', 'Electronics', 51999.00, 4, 'https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('Galaxy Tab S8+ AMOLED', 'Electronics', 51999.00, 4);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('Multi-Coil Mag Charger Pad', 'Electronics', 1899.00, 18, 'https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('Multi-Coil Mag Charger Pad', 'Electronics', 1899.00, 18);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('Air Jordan 1 Retro Red', 'Footwear', 8999.00, 11, 'https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('Air Jordan 1 Retro Red', 'Footwear', 8999.00, 11);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('Nike Pro Turf Sneakers', 'Footwear', 4499.00, 7, 'https://cdn.dummyjson.com/product-images/mens-shoes/nike-baseball-cleats/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('Nike Pro Turf Sneakers', 'Footwear', 4499.00, 7);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('Heavyweight Flannel Overshirt', 'Apparel', 1699.00, 15, 'https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('Heavyweight Flannel Overshirt', 'Apparel', 1699.00, 15);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('Cyber Tech Graphic Tee', 'Apparel', 999.00, 4, 'https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('Cyber Tech Graphic Tee', 'Apparel', 999.00, 4);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('Chronograph Leather Watch', 'Accessories', 3499.00, 10, 'https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('Chronograph Leather Watch', 'Accessories', 3499.00, 10);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('Automatic Steel Timepiece', 'Accessories', 12499.00, 3, 'https://cdn.dummyjson.com/product-images/mens-watches/longines-master-collection/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('Automatic Steel Timepiece', 'Accessories', 12499.00, 3);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('Matte Noir Shades', 'Accessories', 1199.00, 20, 'https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('Matte Noir Shades', 'Accessories', 1199.00, 20);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('Retro Aviator Frames', 'Accessories', 1499.00, 12, 'https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('Retro Aviator Frames', 'Accessories', 1499.00, 12);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('Anodized Thermal Tumbler', 'Home & Kitchen', 799.00, 25, 'https://cdn.dummyjson.com/product-images/kitchen-accessories/black-aluminium-cup/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('Anodized Thermal Tumbler', 'Home & Kitchen', 799.00, 25);
 
-INSERT INTO Product (name, category, price, stock_quantity, image_url)
-VALUES ('Brutalist Ceramic Planter', 'Home & Kitchen', 899.00, 8, 'https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/thumbnail.webp');
+INSERT INTO Product (name, category, price, stock_quantity)
+VALUES ('Brutalist Ceramic Planter', 'Home & Kitchen', 899.00, 8);
 
 COMMIT;
 

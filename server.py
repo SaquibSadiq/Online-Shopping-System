@@ -280,7 +280,7 @@ class ShoppingHandler(BaseHTTPRequestHandler):
                 with ThreadPoolExecutor(max_workers=2) as pool:
                     prod_fut = pool.submit(
                         query_rows,
-                        f"SELECT product_id, name, category, price, stock_quantity, image_url FROM Product {where_clause} ORDER BY product_id ASC",
+                        f"SELECT product_id, name, category, price, stock_quantity FROM Product {where_clause} ORDER BY product_id ASC",
                         binds,
                     )
                     cat_fut = pool.submit(
@@ -446,7 +446,6 @@ class ShoppingHandler(BaseHTTPRequestHandler):
                 category = str(body.get("category") or "General").strip()
                 price = float(body.get("price") or 0)
                 stock_quantity = int(body.get("stock_quantity") if body.get("stock_quantity") is not None else -1)
-                image_url = str(body.get("image_url") or "").strip() or None
 
                 if not name or price <= 0 or stock_quantity < 0:
                     return self._send_json(
@@ -458,8 +457,8 @@ class ShoppingHandler(BaseHTTPRequestHandler):
                     """DECLARE
                          v_id NUMBER;
                        BEGIN
-                         INSERT INTO Product (name, category, price, stock_quantity, image_url)
-                         VALUES (:name, :category, :price, :stock_quantity, :image_url)
+                         INSERT INTO Product (name, category, price, stock_quantity)
+                         VALUES (:name, :category, :price, :stock_quantity)
                          RETURNING product_id INTO v_id;
                          COMMIT;
                          DBMS_OUTPUT.PUT_LINE('__ID__' || v_id);
@@ -470,7 +469,6 @@ class ShoppingHandler(BaseHTTPRequestHandler):
                         "category": category,
                         "price": price,
                         "stock_quantity": stock_quantity,
-                        "image_url": image_url,
                     },
                 )
                 m = re.search(r"__ID__(\d+)", out)
